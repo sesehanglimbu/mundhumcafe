@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundhum Barista</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // React Component for the Cafe Website
+        const { useState, useEffect } = React;
+
+        function CafeWebsite() {
+            const [menuItems] = useState([
+                {
+                    id: 1,
+                    name: "Espresso",
+                    description: "Rich, bold espresso made from freshly ground beans.",
+                    price: "Rs.300",
+                    image: "https://picsum.photos/400/300?image=1060"
+                },
+                {
+                    id: 2,
+                    name: "Cappuccino",
+                    description: "Perfect balance of espresso, steamed milk, and foam.",
+                    price: "Rs.450",
+                    image: "https://th.bing.com/th/id/OIP.YA-_Ro3eso4MYS_0QHWx8QHaFi?w=227&h=180&c=7&r=0&o=7&cb=12&dpr=1.3&pid=1.7&rm=3"
+                },
+                {
+                    id: 3,
+                    name: "Caramel Macchiato",
+                    description: "Sweet caramel meets our signature espresso.",
+                    price: "Rs.500",
+                    image: "https://cooktoria.com/wp-content/uploads/2016/02/Caramel-Macchiato-Recipe-sq-1-1024x1024.jpg"
+                },
+                {
+                    id: 4,
+                    name: "Mocha",
+                    description: "Chocolatey goodness combined with our premium espresso.",
+                    price: "Rs.420",
+                    image: "https://i.pinimg.com/originals/cd/c4/e0/cdc4e06c5c79a494bef9c74c004f9cd2.jpg"
+                },
+                {
+                    id: 5,
+                    name: "Iced Coffee",
+                    description: "Chilled coffee with your choice of flavor and milk.",
+                    price: "Rs.450",
+                    image: "https://hot-thai-kitchen.com/wp-content/uploads/2022/08/Thai-iced-coffee.jpg"
+                },
+                {
+                    id: 6,
+                    name: "Croissant",
+                    description: "Flaky, buttery pastry perfect with any coffee.",
+                    price: "Rs.360",
+                    image: "https://i.pinimg.com/originals/f2/bd/82/f2bd82aeecc9a767f339ae8e0f9f57af.jpg"
+                }
+            ]);
+
+            const [testimonials] = useState([
+                {
+                    id: 1,
+                    text: "The best coffee I've ever had! The atmosphere is cozy and the staff is incredibly friendly.",
+                    author: "Sarah Johnson"
+                },
+                {
+                    id: 2,
+                    text: "I come here every morning before work. Their caramel macchiato is simply divine!",
+                    author: "Michael Chen"
+                },
+                {
+                    id: 3,
+                    text: "A perfect place to relax and enjoy quality coffee. The pastries are always fresh and delicious.",
+                    author: "Emma Rodriguez"
+                }
+            ]);
+
+            const [currentTestimonial, setCurrentTestimonial] = useState(0);
+            const [isNavScrolled, setIsNavScrolled] = useState(false);
+            const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+            useEffect(() => {
+                const handleScroll = () => {
+                    setIsNavScrolled(window.scrollY > 50);
+                };
+
+                window.addEventListener('scroll', handleScroll);
+                
+                // Testimonial rotation
+                const testimonialInterval = setInterval(() => {
+                    setCurrentTestimonial(prev => (prev + 1) % testimonials.length);
+                }, 5000);
+
+                return () => {
+                    window.removeEventListener('scroll', handleScroll);
+                    clearInterval(testimonialInterval);
+                };
+            }, [testimonials.length]);
+
+            const nextTestimonial = () => {
+                setCurrentTestimonial(prev => (prev + 1) % testimonials.length);
+            };
+
+            const prevTestimonial = () => {
+                setCurrentTestimonial(prev => (prev - 1 + testimonials.length) % testimonials.length);
+            };
+
+            const toggleMobileMenu = () => {
+                setIsMobileMenuOpen(prev => !prev);
+            };
+
+            return (
+                <div className="website">
+                    <header className={isNavScrolled ? 'scrolled' : ''}>
+                        <div className="container">
+                            <nav>
+                                <div className="logo">
+                                    <i className="fas fa-mug-hot"></i>
+                                    Mundhum Barista
+                                </div>
+                                <ul className={`nav-links ${isMobileMenuOpen ? 'active' : ''}`}>
+                                    <li><a href="#home">Home</a></li>
+                                    <li><a href="#menu">Menu</a></li>
+                                    <li><a href="#about">About</a></li>
+                                    <li><a href="#gallery">Gallery</a></li>
+                                    <li><a href="#contact">Contact</a></li>
+                                </ul>
+                                <button className="mobile-menu-btn" onClick={toggleMobileMenu}>
+                                    <i className="fas fa-bars"></i>
+                                </button>
+                            </nav>
+                        </div>
+                    </header>
+
+                    <section className="hero" id="home">
+                        <div className="hero-content">
+                            <h1>Experience the Perfect Cup</h1>
+                            <p>Artisanal coffee crafted with passion and precision</p>
+                            <div>
+                                <a href="#menu" className="btn">View Our Menu</a>
+                                <a href="#contact" className="btn btn-outline">Book a Table</a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="menu" id="menu">
+                        <div className="container">
+                            <h2 className="section-title">Our Specialties</h2>
+                            <div className="menu-items">
+                                {menuItems.map(item => (
+                                    <div className="menu-item" key={item.id}>
+                                        <div className="menu-item-img">
+                                            <img src={item.image} alt={item.name} />
+                                        </div>
+                                        <div className="menu-item-content">
+                                            <h3>{item.name}</h3>
+                                            <p>{item.description}</p>
+                                            <span className="price">{item.price}</span>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="about" id="about">
+                        <div className="container">
+                            <div className="about-content">
+                                <div className="about-text">
+                                    <h2>Our Story</h2>
+                                    <p>Founded in 2025 Mundhum Cafe as a small neighborhood coffee shop with a passion for serving exceptional coffee. Our founders believed that great coffee could bring people together and create meaningful connections.</p>
+                                    <p>Today, we continue that tradition by sourcing the finest beans from sustainable farms, roasting them to perfection, and crafting each cup with care. Our cozy space is designed to be your home away from home.</p>
+                                    <p>We're proud to be part of the community and grateful for the relationships we've built over the years. Stop by and experience the Bella Vista difference.</p>
+                                </div>
+                                <div className="about-image">
+                                    <img src="https://picsum.photos/600/400?image=1078" alt="Cafe Interior" />
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="testimonials">
+                        <div className="container">
+                            <h2 className="section-title">What Our Customers Say</h2>
+                            <div className="testimonial-container">
+                                {testimonials.map((testimonial, index) => (
+                                    <div 
+                                        className={`testimonial ${index === currentTestimonial ? 'active' : ''}`} 
+                                        key={testimonial.id}
+                                    >
+                                        <p className="testimonial-text">"{testimonial.text}"</p>
+                                        <p className="testimonial-author">- Sese Hang</p>
+                                    </div>
+                                ))}
+                                <div className="testimonial-controls">
+                                    <button onClick={prevTestimonial}>
+                                        <i className="fas fa-chevron-left"></i>
+                                    </button>
+                                    <button onClick={nextTestimonial}>
+                                        <i className="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="gallery" id="gallery">
+                        <div className="container">
+                            <h2 className="section-title">Our Gallery</h2>
+                            <div className="gallery-grid">
+                                <div className="gallery-item">
+                                    <img src="https://i.natgeofe.com/n/d78e5e13-c615-4fef-8e49-0c82cd22ed35/NationalGeographic_2720944_4x3.jpg?w=1224&h=918" alt="Coffee" />
+                                </div>
+                                <div className="gallery-item">
+                                    <img src="https://picsum.photos/300/300?image=1071" alt="Pastries" />
+                                </div>
+                                <div className="gallery-item">
+                                    <img src="https://picsum.photos/300/300?image=1072" alt="Cafe Interior" />
+                                </div>
+                                <div className="gallery-item">
+                                    <img src="https://picsum.photos/300/300?image=1073" alt="Barista" />
+                                </div>
+                                <div className="gallery-item">
+                                    <img src="https://picsum.photos/300/300?image=1074" alt="Coffee Beans" />
+                                </div>
+                                <div className="gallery-item">
+                                    <img src="https://picsum.photos/300/300?image=1075" alt="Coffee Art" />
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="contact" id="contact">
+                        <div className="container">
+                            <h2 className="section-title">Visit Us</h2>
+                            <div className="contact-container">
+                                <div className="contact-info">
+                                    <div className="contact-item">
+                                        <i className="fas fa-map-marker-alt"></i>
+                                        <div>
+                                            <h3>Address</h3>
+                                            <p>Devkota Chowk, Damak-2</p>
+                                        </div>
+                                    </div>
+                                    <div className="contact-item">
+                                        <i className="fas fa-clock"></i>
+                                        <div>
+                                            <h3>Opening Hours</h3>
+                                            <p>Monday-Friday: 7am - 8pm</p>
+                                            <p>Saturday-Sunday: 8am - 9pm</p>
+                                        </div>
+                                    </div>
+                                    <div className="contact-item">
+                                        <i className="fas fa-phone"></i>
+                                        <div>
+                                            <h3>Phone</h3>
+                                            <p>080-2224-0259</p>
+                                        </div>
+                                    </div>
+                                    <div className="contact-item">
+                                        <i className="fas fa-envelope"></i>
+                                        <div>
+                                            <h3>Email</h3>
+                                            <p>mundhumcafe@gmail.com</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="contact-form">
+                                    <h3>Send us a message</h3>
+                                    <form>
+                                        <div className="form-group">
+                                            <label htmlFor="name">Name</label>
+                                            <input type="text" id="name" placeholder="Your Name" />
+                                        </div>
+                                        <div className="form-group">
+                                            <label htmlFor="email">Email</label>
+                                            <input type="email" id="email" placeholder="Your Email" />
+                                        </div>
+                                        <div className="form-group">
+                                            <label htmlFor="message">Message</label>
+                                            <textarea id="message" placeholder="Your Message"></textarea>
+                                        </div>
+                                        <button type="submit" className="submit-btn">Send Message</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <footer>
+                        <div className="container">
+                            <div className="footer-content">
+                                <div className="footer-about">
+                                    <div className="footer-logo">
+                                        <i className="fas fa-mug-hot"></i>
+                                        Mundhum Barista
+                                    </div>
+                                    <p>Experience the art of coffee in every cup. We're dedicated to serving the finest coffee and creating a warm, welcoming space for our community.</p>
+                                    <div className="footer-social">
+                                        <a href="#"><i className="fab fa-facebook-f"></i></a>
+                                        <a href="#"><i className="fab fa-instagram"></i></a>
+                                        <a href="#"><i className="fab fa-twitter"></i></a>
+                                        <a href="#"><i className="fab fa-tripadvisor"></i></a>
+                                    </div>
+                                </div>
+                                <div className="footer-links">
+                                    <h3>Quick Links</h3>
+                                    <ul>
+                                        <li><a href="#home">Home</a></li>
+                                        <li><a href="#menu">Menu</a></li>
+                                        <li><a href="#about">About Us</a></li>
+                                        <li><a href="#gallery">Gallery</a></li>
+                                        <li><a href="#contact">Contact</a></li>
+                                    </ul>
+                                </div>
+                                <div className="footer-links">
+                                    <h3>Contact</h3>
+                                    <ul>
+                                        <li><i className="fas fa-map-marker-alt"></i> Damak-2, Jhapa</li>
+                                        <li><i className="fas fa-phone"></i> (123) 456-7890</li>
+                                        <li><i className="fas fa-envelope"></i>mundhumcafe@gmail.com</li>
+                                    </ul>
+                                </div>
+                                <div className="footer-newsletter">
+                                    <h3>Newsletter</h3>
+                                    <p>Subscribe to our newsletter for updates and special offers.</p>
+                                    <div className="newsletter-form">
+                                        <input type="email" placeholder="Your Email" />
+                                        <button type="submit"><i className="fas fa-paper-plane"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="copyright">
+                                <p>&copy; 2025 Mundum Cafe. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<CafeWebsite />, document.getElementById('root'));
+    </script>
+</body>
+</html>
